@@ -386,8 +386,14 @@ as a promise added afterwards.
   privacy answers and reviewer notes, ready to paste into the Developer Dashboard.
 - `store/images/`: store icon, five 1280×800 screenshots (made-up demo pages captured with the real
   extension), small promo tile 440×280, marquee 1400×560.
-- `store/PRIVACY.md` and `docs/privacy.html`: the privacy policy, published by GitHub Pages at
+- `store/PRIVACY.md` and `site/public/privacy.html`: the privacy policy, published at
   https://gene-94.github.io/peekless/privacy.html
+
+## Website
+The homepage, https://gene-94.github.io/peekless/, is a small SolidJS + Vite app in `site/`.
+`cd site && npm install && npm run build` writes the finished page into `docs/`, which GitHub Pages
+serves (commit `docs/` after building). `npm run dev` previews it locally. When the store listing is
+approved, set `LIVE = true` in `site/src/App.jsx` so the buttons link to the store.
 
 ## Code layout
 - `sites.js`: everything that depends on a site's page structure (one adapter per site). **If something stops blurring after a site

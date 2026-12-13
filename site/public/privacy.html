@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peekless privacy policy</title><style>body{max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#1d2433}
+h1{color:#0B3B4F}h2{color:#1F8A9E;margin-top:28px}code{background:#eef3f5;padding:1px 5px;border-radius:4px}</style></head><body>
+<h1>Peekless privacy policy</h1>
+<p><i>Effective 13 December 2026</i></p>
+<p>Peekless is a browser extension that blurs private content on your screen. <b>Privacy by design:</b> it is built so that nothing about you leaves your computer.</p>
+<h2>What Peekless collects</h2>
+<p><b>Nothing.</b> Peekless has no servers, no accounts, no analytics and no tracking. It makes no network requests of its own and never sends any data anywhere.</p>
+<h2>What it reads, and why</h2>
+<ul>
+<li><b>On the sites it supports</b> (WhatsApp Web, Telegram Web, Messenger/Facebook, Instagram, Discord, Google Messages, Slack, Microsoft Teams, Gmail, Outlook, Reddit, LinkedIn) it reads the structure of the page to find messages, chat lists, names, photos and text boxes, only to blur them on your screen.
+<li><b>On websites you add yourself</b> it finds the parts of the page you chose, only to blur them.
+<li><b>Peekless Detect</b>, when you turn it on, looks for emails, phone numbers, card numbers, IBANs and API keys in the page&#x27;s text, only to blur them.
+<li><b>Peekless Vault</b> shows a site you choose inside the extension&#x27;s own page. For that page only, it lets the site load inside it by removing two response headers (X-Frame-Options and Content-Security-Policy) for the frames in that tab.
+</ul>
+<p>All of this happens inside your browser. What is read is not stored or sent anywhere, and is forgotten when you close the page.</p>
+<h2>What it stores, and where</h2>
+<ul>
+<li><b>Your settings</b>, in your browser&#x27;s own extension storage on this computer (<code>chrome.storage.local</code>): blur style and strength, which chats you mark private and their codenames, the websites and page parts you chose to blur, shortcuts. They are not synced to your Google account.
+<li><b>Vault favourites</b>, encrypted with the passkey you choose (AES-GCM with a key derived from your passkey by PBKDF2), together with each favourite site&#x27;s Vault settings. Without your passkey they can&#x27;t be read.
+<li><b>Other Vault state</b> (which site an open Vault tab shows, other sites&#x27; Vault settings) is kept only in memory (<code>chrome.storage.session</code>) and is gone when Chrome closes.
+</ul>
+<p>Removing the extension deletes everything it stored.</p>
+<h2>Permissions</h2>
+<p>Peekless asks only for what it needs: access to the supported sites, plus access to other websites one at a time, when you add one or open it in the Vault (Chrome asks you first). The full list and the reason for each is in the extension&#x27;s README.</p>
+<h2>Sharing and selling</h2>
+<p>Peekless does not sell, share or transfer any data, because it has none.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+<h2>Contact</h2>
+<p>Questions about this policy or Peekless: open an issue at <a href="https://github.com/Gene-94/peekless/issues">https://github.com/Gene-94/peekless/issues</a>.</p>
+</body></html>

@@ -103,7 +103,7 @@ Then tick the three certifications:
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 **Privacy policy URL:** https://gene-94.github.io/peekless/privacy.html (served by GitHub Pages
-from `docs/privacy.html`; the same text is in `store/PRIVACY.md`).
+from `docs/privacy.html`, built from `site/public/privacy.html`; the same text is in `store/PRIVACY.md`).
 
 ---
 
