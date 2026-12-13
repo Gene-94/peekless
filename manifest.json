@@ -1,0 +1,122 @@
+{
+  "manifest_version": 3,
+  "name": "Peekless – Privacy Blur: No More Shoulder Surfing",
+  "short_name": "Peekless",
+  "version": "4.6.1",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "description": "Blur chats & mail, hover to read: WhatsApp, Telegram, Slack, Teams, Gmail, Outlook & any site. Free, offline, collects nothing.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://web.telegram.org/*",
+    "https://www.facebook.com/*",
+    "https://www.messenger.com/*",
+    "https://www.instagram.com/*",
+    "https://discord.com/*",
+    "https://messages.google.com/*",
+    "https://app.slack.com/*",
+    "https://www.reddit.com/*",
+    "https://teams.live.com/*",
+    "https://teams.microsoft.com/*",
+    "https://chat.reddit.com/*",
+    "https://www.linkedin.com/*",
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.cloud.microsoft/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*",
+        "https://www.facebook.com/*",
+        "https://www.messenger.com/*",
+        "https://www.instagram.com/*",
+        "https://discord.com/*",
+        "https://messages.google.com/*",
+        "https://app.slack.com/*",
+        "https://www.reddit.com/*",
+        "https://teams.live.com/*",
+        "https://teams.microsoft.com/*",
+        "https://chat.reddit.com/*",
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": [
+        "defaults.js",
+        "detect.js",
+        "sites.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "js": [
+        "defaults.js",
+        "detect.js",
+        "sites.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "action": {
+    "default_title": "Peekless",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "open-vault": {
+      "description": "Open Peekless Vault"
+    },
+    "toggle-chat": {
+      "description": "Blur / unblur the open chat"
+    },
+    "toggle-spotlight": {
+      "description": "Spotlight mode on/off"
+    },
+    "toggle-power": {
+      "description": "Extension on/off"
+    },
+    "toggle-list": {
+      "description": "Blur / unblur the chat list"
+    },
+    "toggle-input": {
+      "description": "Blur what I'm typing on / off"
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "options_ui": {
+    "page": "custom.html",
+    "open_in_tab": true
+  }
+}

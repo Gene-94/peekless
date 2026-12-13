@@ -1,0 +1,262 @@
+/*
+ * Rules are gated on classes content.js puts on <html>:
+ *   wab-on        extension enabled
+ *   wab-all       blur every chat (otherwise only [data-wab-private] rows)
+ *   wab-main      the open chat is blurred (all mode, private chat, or the toggle)
+ *   wab-list / wab-header / wab-input / wab-profile / wab-stories   which parts to blur
+ *   wab-site-wa / wab-site-tg   which site this is
+ *   wab-hover     hovering a list row / the header reveals it
+ *   wab-av-hide   photos never revealed on hover
+ *   wab-badge     photos covered by a codename badge (emoji / number)
+ *
+ * content.js tags elements: [data-wab-row] sidebar rows, [data-wab-private]
+ * private rows, [data-wab-head] open chat header, [data-wab-avatar] photos,
+ * [data-wab-code] badge text, [data-wab-input] message input, [data-wab-profile]
+ * profile side panel, [data-wab-stories] stories bar. Which elements get these
+ * tags is decided per site in sites.js. Messages are covered by #wab-veil (a
+ * backdrop-filter layer with a hole cut where you hover).
+ */
+
+html {
+  --wab-blur: 6px;
+}
+
+/* ---------- Chat list (sidebar) ---------- */
+html.wab-on.wab-list.wab-all [data-wab-row] > *,
+html.wab-on.wab-list [data-wab-private] > * {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-list.wab-hover:not(.wab-av-hide) [data-wab-row]:hover > * {
+  filter: none;
+}
+
+/* ---------- Header of the open chat ---------- */
+html.wab-on.wab-main.wab-header [data-wab-head] > * {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-main.wab-header.wab-hover:not(.wab-av-hide) [data-wab-head]:hover > * {
+  filter: none;
+}
+/* Stealth + "reveal name on hover": the header's name shows on hover; the photo keeps its
+   own blur / stays hidden behind the badge (the rules below use !important). */
+html.wab-on.wab-main.wab-header.wab-av-hide.wab-name-peek [data-wab-head]:hover > * {
+  filter: none;
+}
+
+/* ---------- Photos that never reveal on hover ---------- */
+html.wab-on.wab-list.wab-av-hide.wab-all [data-wab-row] [data-wab-avatar],
+html.wab-on.wab-list.wab-av-hide [data-wab-private] [data-wab-avatar],
+html.wab-on.wab-main.wab-header.wab-av-hide [data-wab-head] [data-wab-avatar] {
+  filter: blur(calc(var(--wab-blur) * 2)) !important;
+}
+
+/* Stealth (any photo mode except "blur"): the hover rules above don't apply, so
+   list rows and the header never reveal; the badge is the only identifier. */
+
+/* Codename modes: hide the photo entirely (a blurred photo would glow around the badge). */
+html.wab-on.wab-list.wab-badge.wab-all [data-wab-row] [data-wab-avatar],
+html.wab-on.wab-list.wab-badge [data-wab-private] [data-wab-avatar],
+html.wab-on.wab-main.wab-header.wab-badge [data-wab-head] [data-wab-avatar] {
+  opacity: 0 !important;
+}
+
+/* ---------- Codename badge over the photo ---------- */
+[data-wab-rel] {
+  position: relative;
+}
+html.wab-on.wab-list.wab-badge.wab-all [data-wab-row][data-wab-code]::before,
+html.wab-on.wab-list.wab-badge [data-wab-private][data-wab-code]::before,
+html.wab-on.wab-main.wab-header.wab-badge [data-wab-head][data-wab-code]::before {
+  content: attr(data-wab-code);
+  position: absolute;
+  z-index: 5;
+  left: var(--wab-ax, 12px);
+  top: var(--wab-ay, calc(50% - 24px));
+  width: var(--wab-as, 48px);
+  height: var(--wab-as, 48px);
+  border-radius: 50%;
+  background: var(--wab-bg, #555);
+  color: #fff;
+  font: 700 max(12px, calc(var(--wab-as, 48px) * 0.42)) / 1 system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ---------- Messages: blur layer with a hole ---------- */
+#wab-veil {
+  position: fixed;
+  display: none;
+  transition: none;
+  pointer-events: none;
+  z-index: 50;
+  backdrop-filter: var(--wab-backdrop, blur(var(--wab-blur)));
+  -webkit-backdrop-filter: var(--wab-backdrop, blur(var(--wab-blur)));
+  background: var(--wab-veil-bg, transparent);
+}
+#wab-veil.wab-veil-off {
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  background: transparent;
+}
+html.wab-anim #wab-veil {
+  transition: backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease, background-color 0.3s ease;
+}
+html.wab-anim [data-wab-head] > *,
+html.wab-anim [data-wab-row] > *,
+html.wab-anim [data-wab-input],
+html.wab-anim [data-wab-profile] > * {
+  transition: filter 0.3s ease !important;
+}
+
+/* Whole-message mode: full layer minus the hovered bubble's rectangle. */
+.wab-mini-veil {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: var(--wab-backdrop, blur(var(--wab-blur)));
+  -webkit-backdrop-filter: var(--wab-backdrop, blur(var(--wab-blur)));
+  background: var(--wab-veil-bg, transparent);
+}
+#wab-veil.wab-veil-msg,
+.wab-mini-veil.wab-veil-msg {
+  /* --hole: a rounded, soft-edged rectangle (SVG made in content.js) cut out of the layer. */
+  mask-image: linear-gradient(#000 0 0), var(--hole, linear-gradient(#000 0 0));
+  mask-size: 100% 100%, var(--hw, 0px) var(--hh, 0px);
+  mask-position: 0 0, var(--hx, 0px) var(--hy, 0px);
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+  /* Glide from one message to the next, and close softly. */
+  transition: mask-position 0.14s ease-out, mask-size 0.14s ease-out;
+}
+#wab-veil.wab-veil-msg.wab-veil-scrolling,
+.wab-mini-veil.wab-veil-scrolling {
+  transition: none;
+}
+/* Spotlight mode: soft elliptical window that follows the cursor. */
+#wab-veil.wab-veil-spot,
+.wab-mini-veil.wab-veil-spot {
+  mask-image: radial-gradient(
+    ellipse var(--sw, 110px) var(--sh, 34px) at var(--mx, -9999px) var(--my, -9999px),
+    transparent 45%,
+    #000 100%
+  );
+}
+
+/* ---------- What you are typing ---------- */
+html.wab-on.wab-main.wab-input [data-wab-input] {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-input [data-wab-mini]:not([data-wab-mini-open]) [data-wab-input] {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on [data-wab-mini][data-wab-mini-open] [data-wab-input] {
+  filter: none !important; /* window unblurred with Alt+Shift+B */
+}
+/* Floating chat window: the name (and photo) follow the header rules. */
+html.wab-on.wab-header [data-wab-mini]:not([data-wab-mini-open]) [data-wab-mini-head] {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-header.wab-hover:not(.wab-av-hide) [data-wab-mini-head]:hover,
+html.wab-on.wab-header.wab-av-hide.wab-name-peek [data-wab-mini-head]:hover {
+  filter: none;
+}
+[data-wab-typed~="on"] {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+[data-wab-typed~="hover"]:hover:not(:focus-within) {
+  filter: none !important;
+}
+html.wab-on.wab-hover [data-wab-input]:hover:not(:focus-within) {
+  filter: none !important;
+}
+
+/* ---------- Profile side panel of the open chat (Telegram) ---------- */
+html.wab-on.wab-main.wab-profile [data-wab-profile] > * {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-main.wab-profile.wab-hover:not(.wab-av-hide) [data-wab-profile]:hover > * {
+  filter: none;
+}
+
+/* ---------- Feeds: the column beside the feed (Reddit: suggested communities and people
+   on search, recently viewed posts). Blurred with the feed; each section reveals on hover. ---------- */
+html.wab-on.wab-main [data-wab-side] > * {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-main.wab-hover [data-wab-side] > *:hover {
+  filter: none;
+}
+
+/* ---------- Stories bar (Telegram): contacts' faces and names ---------- */
+html.wab-on.wab-stories [data-wab-stories] {
+  filter: blur(calc(var(--wab-blur) * 1.5));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-stories.wab-hover:not(.wab-av-hide) [data-wab-stories]:hover {
+  filter: none;
+}
+
+/* ---------- Stealth in group chats (Telegram): sender names and avatars stay
+   blurred even inside a revealed message ---------- */
+html.wab-on.wab-main.wab-av-hide.wab-site-tg #MiddleColumn .Message .message-title,
+html.wab-on.wab-main.wab-av-hide.wab-site-tg #MiddleColumn .Message .Avatar,
+html.wab-on.wab-main.wab-av-hide.wab-site-tg #column-center .bubbles-group-avatar,
+html.wab-on.wab-main.wab-av-hide.wab-site-tg #column-center .bubble .name,
+html.wab-on.wab-main.wab-av-hide.wab-site-tg #column-center .bubble .colored-name {
+  filter: var(--wab-filter, blur(var(--wab-blur))) !important;
+}
+
+/* Same, on the other sites: sites.js tags these elements [data-wab-sender]. */
+html.wab-on.wab-main.wab-av-hide [data-wab-sender] {
+  filter: var(--wab-filter, blur(var(--wab-blur))) !important;
+}
+
+/* Window not focused / idle: covered by <peekless-cover> (wabAwayCover in defaults.js). */
+
+/* ---------- Toast (shortcut feedback) ---------- */
+#wab-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: rgba(11, 59, 79, 0.92);
+  color: #fff;
+  font: 13px system-ui, sans-serif;
+  padding: 8px 14px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#wab-toast.show {
+  opacity: 1;
+}
+
+/* Folders / labels sidebars (Gmail): part of the list. Hover reveals them even in stealth
+   (they don't say who you talk to), and the list shortcut toggles them with the list. */
+html.wab-on.wab-list.wab-all [data-wab-nav] > * {
+  filter: var(--wab-filter, blur(var(--wab-blur)));
+  transition: filter 0.15s ease;
+}
+html.wab-on.wab-list.wab-all.wab-hover [data-wab-nav]:hover > * {
+  filter: none;
+}
+html.wab-anim [data-wab-nav] > * {
+  transition: filter 0.3s ease !important;
+}
+
+/* Row controls that stay usable (Gmail: checkbox, star, hover buttons). */
+html.wab-on [data-wab-row] > [data-wab-keep] {
+  filter: none !important;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Peekless · Custom websites</title>
+<style>
+  :root { color-scheme: light dark; --accent: #1F8A9E; --off: #E5674F; }
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; line-height: 1.45; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0; }
+  .sub { opacity: .7; margin: 0 0 20px; }
+  input[type=text] { font: 13px ui-monospace, monospace; padding: 5px 7px; min-width: 0; }
+  input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+  select, button { font: inherit; padding: 4px 9px; cursor: pointer; }
+  .add-site { display: flex; gap: 6px; margin-bottom: 22px; }
+  .add-site input { flex: 1; }
+  .site { border: 1px solid #8885; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  .site-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .site-head h2 { flex: 1; }
+  .rule { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .rule input { width: 100%; box-sizing: border-box; }
+  .count { font-size: 12px; opacity: .7; min-width: 92px; text-align: right; }
+  .count.bad { color: var(--off); opacity: 1; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .primary { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 6px 14px; font-weight: 600; }
+  .note { font-size: 12px; opacity: .75; }
+  .warn { color: var(--off); }
+  details { margin-top: 26px; border-top: 1px solid #8884; padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  code { font: 12px ui-monospace, monospace; background: #8882; padding: 1px 4px; border-radius: 3px; }
+  li { margin: 4px 0; }
+  #empty { opacity: .6; }
+</style>
+</head>
+<body>
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="icons/icon48.png" alt="" width="32" height="32"><span><span style="color:var(--accent)">peekless</span> · Custom websites</span></h1>
+  <p class="sub">Blur parts of any website. Each rule is a CSS selector: everything it matches is blurred, with
+    your Style and Strength from the extension's menu. Changes apply to open tabs right away.</p>
+
+  <div class="add-site">
+    <input type="text" id="newHost" placeholder="Website, e.g. mail.example.com" spellcheck="false">
+    <button id="addSite">Add website</button>
+  </div>
+  <div id="msg" class="note"></div>
+  <div id="sites"></div>
+  <p id="empty">No custom websites yet.</p>
+
+  <details open>
+    <summary>How to find good selectors</summary>
+    <ul>
+      <li>Right-click the part to hide → <b>Inspect</b>, then look at the highlighted element and its parents.</li>
+      <li>Prefer attributes the site uses on purpose, which stay the same between visits:
+        <code>[aria-label="Messages"]</code>, <code>[data-testid="conversation"]</code>, <code>[role="listitem"]</code>,
+        <code>#sidebar</code>, tag names like <code>aside</code> or <code>main article</code>.</li>
+      <li>Avoid generated class names like <code>.x1n2onr6</code> or <code>.css-1dbjc4n</code> (React and similar
+        sites): they change when the site updates.</li>
+      <li>Several selectors in one rule: separate them with commas.</li>
+      <li>The number next to a rule is how many elements it matches in an open tab of that site
+        (open the site in a tab, then press <b>Check matches</b>).</li>
+      <li><b>Reveal on hover</b>: the element shows while the mouse is over it. <b>Always blurred</b>: never.</li>
+      <li>Alt+Shift+P (or your remapped on/off shortcut) switches a custom website off and on.</li>
+    </ul>
+  </details>
+
+  <script src="defaults.js"></script>
+  <script src="custom-page.js"></script>
+</body>
+</html>

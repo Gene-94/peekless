@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekless</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="vault.css">
+</head>
+<body>
+  <header id="bar">
+    <a id="brand" href="#" title="Vault home"><img src="icons/icon32.png" alt=""><span>peekless</span><em>vault</em></a>
+    <form id="go" autocomplete="off">
+      <input id="addr" spellcheck="false" placeholder="Open a site in the Vault…" aria-label="Address">
+    </form>
+    <div id="tools">
+      <button id="pickBar" class="tool site-only" title="Pick a part of the page to show (hover, always or with a shortcut)">🎯 Pick</button>
+      <button id="star" class="tool site-only" title="Save to favourites">☆</button>
+      <button id="dead" class="tool pill site-only" title="Deadman key: the page shows only while you hold the key">
+        <span class="dot"></span><span id="deadLabel">Hold Space</span>
+      </button>
+      <button id="lock" class="tool" title="Lock now: hide the page, pause it and mute it">Lock</button>
+      <button id="gear" class="tool" title="Vault settings">⚙</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- Home: open a site, favourites -->
+    <section id="home">
+      <div class="home-card">
+        <img class="home-logo" src="icons/icon128.png" alt="">
+        <h1>Peekless <span>Vault</span></h1>
+        <p class="lede">Sites open here behind Peekless: the tab and the address bar show only Peekless,
+          links stay inside, and the page starts covered. Move the mouse to look through the spotlight.</p>
+        <form id="go2" class="go-big" autocomplete="off">
+          <input id="addr2" spellcheck="false" placeholder="Type an address, e.g. web.whatsapp.com" aria-label="Address">
+          <button class="primary">Open</button>
+        </form>
+        <div id="quick" class="chips"></div>
+
+        <div id="fav" class="fav">
+          <div class="fav-head"><b>Favourites</b><span id="favState"></span></div>
+          <!-- set a passkey / unlock / list -->
+          <form id="pinForm" class="pin" autocomplete="off" hidden>
+            <p id="pinHint"></p>
+            <div class="pin-row">
+              <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Passkey" aria-label="Passkey">
+              <input id="pin2" type="password" inputmode="numeric" maxlength="12" placeholder="Again" aria-label="Passkey again" hidden>
+              <button class="primary" id="pinGo">Unlock</button>
+            </div>
+            <p id="pinErr" class="err"></p>
+            <button type="button" id="pinReset" class="link" hidden>Forgot it? Erase favourites and start again</button>
+          </form>
+          <ul id="favList" hidden></ul>
+          <p id="favEmpty" class="muted" hidden>No favourites yet. Open a site and press ☆ in the bar.</p>
+          <div id="favTools" hidden><button id="favLock" class="link">Lock favourites</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The site -->
+    <iframe id="site" hidden
+      sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-pointer-lock allow-presentation allow-storage-access-by-user-activation"
+      allow="clipboard-read; clipboard-write; fullscreen; autoplay; microphone; camera"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <!-- Over the site until it's covered by Peekless, and while away or locked -->
+    <div id="shield" hidden>
+      <img src="icons/icon128.png" alt="" width="64" height="64">
+      <b>Peekless</b>
+      <span id="shieldText">Opening…</span>
+      <div id="shieldBtns"></div>
+    </div>
+
+    <!-- Settings drawer -->
+    <aside id="drawer" hidden>
+      <div class="dr-head"><b>Vault settings</b><button id="drClose" class="x" title="Close">✕</button></div>
+
+      <section class="dr-sec">
+        <h3>Look <small>all Vault sites</small></h3>
+        <div class="row"><span>Style</span>
+          <div class="seg" id="styleSeg"><button data-v="blur">Blur</button><button data-v="frosted">Frosted</button><button data-v="redact">Redact</button></div></div>
+        <label class="row"><span>Strength</span><input type="range" id="amount" min="4" max="30"><output id="amountVal"></output></label>
+        <label class="row"><span>Spotlight</span><input type="range" id="spot" min="120" max="600" step="10"><output id="spotVal"></output></label>
+        <label class="row"><span>Hide when I switch windows</span><input type="checkbox" id="awayOn" class="sw"></label>
+      </section>
+
+
+      <section class="dr-sec site-only">
+        <h3>This site <small id="drHost"></small></h3>
+        <label class="row scope-row"><span>Applies to</span><input id="scope" class="field" spellcheck="false" title="Domains that share these settings, with all their subdomains. Separate with commas, e.g. 4chan.org, 4cdn.org"></label>
+        <p class="hint">These domains and all their subdomains share the settings below (comma-separated).</p>
+        <h3 style="margin-top:12px">What's covered</h3>
+        <select id="coverSel" class="wide-sel">
+          <option value="page">The whole page (groups show parts)</option>
+          <option value="groups">Only my groups (the rest as usual)</option>
+        </select>
+        <p class="hint" id="coverHint"></p>
+        <p class="hint note" id="confNote"></p>
+        <button id="pickNew" class="primary wide">🎯 Pick on the page</button>
+        <div id="groups"></div>
+        <button id="addGroup" class="ghost">+ New group (type a selector)</button>
+      </section>
+      <section class="dr-sec site-only">
+        <h3>Deadman key</h3>
+        <label class="row"><span id="dmText">Show the page only while I hold a key</span><input type="checkbox" id="dmOn" class="sw"></label>
+        <div class="row"><span>Key</span><button id="dmKey" class="keycap">Space</button></div>
+        <label class="row"><span>Holding it shows</span><select id="dmShow"></select></label>
+        <label class="row"><span>When I let go</span><select id="dmRelease"><option value="page">Hide the whole page</option><option value="normal"></option></select></label>
+        <p class="hint" id="dmAfter"></p>
+        <p class="hint warn" id="dmWarn" hidden>While a letter or Space is held, most touchpads stop (“disable while typing”):
+          no pointer, no scrolling. Alt, Ctrl or Shift don't do that: Right Alt works best.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" hidden></div>
+  <script src="defaults.js"></script>
+  <script src="vault.js"></script>
+</body>
+</html>

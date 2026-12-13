@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    color-scheme: light dark; --accent: #1F8A9E; --accent-soft: #1F8A9E22; --brand: #0B3B4F; --off: #E5674F;
+    --bg: #F4F8F8; --card: #fff; --fg: #0E1A22; --muted: #5B6B73; --line: #DCE6E8; --field: #fff; --hover: #f0f2f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B1419; --card: #13212A; --fg: #E6EEF0; --muted: #93A5AD; --line: #24343D; --field: #1A2A33; --hover: #20323C; --accent: #2FA3B6; }
+  }
+  * { box-sizing: border-box; }
+  body { font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; width: 320px; margin: 0; padding: 10px; background: var(--bg); color: var(--fg); }
+  header { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; }
+  .logo { width: 30px; height: 30px; flex: none; }
+  .title { flex: 1; min-width: 0; }
+  .title b { font: 600 16px/1.1 system-ui, sans-serif; letter-spacing: -0.02em; display: block; }
+  .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub.off { color: var(--off); }
+  .section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; margin: 2px 0 4px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; gap: 10px; min-height: 30px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  /* every checkbox is a switch: the change applies at once */
+  input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 32px; height: 18px; border-radius: 9px;
+    background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px #0004; transition: transform .15s; }
+  input[type=checkbox]:checked { background: var(--accent); }
+  input[type=checkbox]:checked::after { transform: translateX(14px); }
+  input[type=checkbox]:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input.switch { width: 40px; height: 22px; border-radius: 11px; }
+  input.switch::after { width: 18px; height: 18px; }
+  input.switch:checked::after { transform: translateX(18px); }
+  input[type=range] { accent-color: var(--accent); width: 120px; }
+  select, input[type=text] { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--field); color: var(--fg); }
+  button { font: inherit; padding: 6px 10px; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--fg); }
+  button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover { filter: brightness(1.07); }
+  button.primary kbd { color: #fff; border-color: #fff8; }
+  .wide { width: 100%; margin-top: 6px; }
+  .val { font-size: 11px; color: var(--muted); min-width: 32px; text-align: right; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .seg button { border: none; border-radius: 0; padding: 4px 9px; font-size: 12px; background: var(--field); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--accent); color: #fff; }
+  #privateList { list-style: none; padding: 0; margin: 6px 0 0; max-height: 140px; overflow: auto; }
+  #privateList li { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+  #privateList li button, .x { padding: 0 7px; border: none; background: none; color: var(--muted); }
+  #privateList li button:hover, .x:hover { color: var(--off); }
+  .add { display: flex; gap: 4px; margin-top: 6px; }
+  .add input { flex: 1; min-width: 0; }
+  kbd { font: 10px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; color: var(--muted); }
+  #status { font-size: 11px; min-height: 0; margin-top: 4px; color: var(--muted); }
+  .own { font-weight: 600; }
+  #badge { width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center;
+           justify-content: center; color: #fff; font: 700 15px system-ui, sans-serif; }
+  input[type=color] { width: 30px; height: 26px; padding: 0; border: none; background: none; cursor: pointer; }
+  #emojiGrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin-top: 4px; }
+  #emojiGrid button { padding: 2px 0; font-size: 15px; border: 1px solid transparent; background: none; border-radius: 4px; }
+  #emojiGrid button:hover { border-color: var(--line); }
+  .keyBtn { min-width: 96px; font: 11px ui-monospace, monospace; padding: 4px 6px; }
+  .keyBtn.recording { outline: 2px solid var(--accent); }
+  #chromeKeys:empty { display: none; }
+  details > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "▸"; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::after { transform: rotate(90deg); }
+  details.section > summary { margin: 2px 0; }
+  details.help { margin-top: 6px; }
+  details.help > summary { font-size: 11px; color: var(--muted); justify-content: flex-start; gap: 4px; }
+  details.help > summary::after { order: -1; }
+  .web-group { border: 1px solid var(--line); border-radius: 8px; padding: 6px; margin-bottom: 6px; }
+  .web-group-head { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; }
+  .web-group-head input[type=text] { flex: 1; min-width: 0; font-weight: 600; border-color: transparent; background: none; padding-left: 2px; }
+  .web-group-head input[type=text]:hover, .web-group-head input[type=text]:focus { border-color: var(--line); background: var(--field); }
+  .web-group-head .keyBtn { min-width: 0; padding: 2px 6px; font-size: 10px; }
+  .web-rule { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
+  .web-rule input { flex: 1; min-width: 0; font: 12px ui-monospace, monospace; }
+  .web-rule select { padding: 3px 2px; font-size: 12px; }
+  .web-group button:not(.keyBtn), .web-rule button { padding: 1px 6px; }
+  .web-add { font-size: 11px; border-style: dashed; }
+  .found { font-size: 11px; min-width: 46px; text-align: right; color: var(--muted); }
+  .found.bad { color: var(--off); }
+  code { font: 10px ui-monospace, monospace; }
+  a { color: var(--muted); font-size: 11px; }
+  a:hover { color: var(--fg); }
+  .detect-title { display: flex; align-items: center; gap: 8px; }
+  .detect-title b { font-size: 14px; letter-spacing: -0.01em; }
+  .detect.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chips button { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--field); color: var(--muted); }
+  .chips button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+  .chips button[aria-pressed=true]::before { content: "✓ "; color: var(--accent); }
+  .detect:not(.on) .chips { opacity: .55; }
+  .detect-found { font-size: 12px; margin-top: 8px; color: var(--accent); font-weight: 600; }
+  .detect-found:empty { display: none; }
+  .vault { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; padding: 10px 10px 10px 12px; border-radius: 14px;
+    background: radial-gradient(120% 140% at 0% 0%, #12506A 0%, #0B3B4F 60%); color: #E6EEF0; }
+  .vault .v-txt { flex: 1; min-width: 0; line-height: 1.25; }
+  .vault .v-txt b { display: block; font-size: 13px; color: #fff; }
+  .vault .v-txt span { font-size: 11px; color: #B9D3D9; }
+  .vault button { border: 0; border-radius: 8px; padding: 7px 10px; font: 600 12px system-ui, sans-serif; cursor: pointer;
+    background: rgba(255,255,255,.12); color: #fff; white-space: nowrap; }
+  .vault button.go { background: #1F8A9E; }
+  .vault button:hover { filter: brightness(1.15); }
+  body.in-vault .section:not(#vaultSection), body.in-vault #vaultCard { display: none !important; }
+  .v-group { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); }
+  .v-group b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .v-group small { opacity: .6; }
+  .v-group button { border: 0; background: none; cursor: pointer; opacity: .6; }
+  .footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 2px; }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/icon48.png" alt="">
+    <div class="title"><b>peekless</b><div class="sub" id="hdrSub"></div></div>
+    <input type="checkbox" id="enabled" class="switch" title="On / off everywhere" aria-label="Peekless on / off">
+  </header>
+  <div class="vault" id="vaultCard">
+    <div class="v-txt"><b>Peekless Vault</b><span>Hides the tab &amp; address</span></div>
+    <button id="vaultMove" class="go" title="Reopen this page inside the Vault: the tab and address show only Peekless, the page is covered with a spotlight to look, links stay inside">Open in Vault</button>
+    <button id="vaultHome" title="Open the Vault: type an address or pick a favourite">Home</button>
+  </div>
+  <div class="section" id="vaultSection" hidden>
+    <div class="label">Peekless Vault · <span id="vHost"></span></div>
+    <button id="vPick" class="wide primary">🎯 Pick on the page</button>
+    <div class="hint" style="margin:6px 0">Click a part of the page and choose how it shows: on hover, always or with a shortcut.</div>
+    <label class="row">Covered <select id="vCover"><option value="page">Whole page</option><option value="groups">Only my groups</option></select></label>
+    <div id="vGroups"></div>
+    <label class="row">Deadman key <input type="checkbox" id="vDead"></label>
+    <label class="row"><span>Holding <kbd id="vKey"></kbd> shows</span> <select id="vShow"></select></label>
+    <label class="row"><span>When I let go</span> <select id="vRelease"><option value="page">Hide whole page</option><option value="normal"></option></select></label>
+    <div class="hint">Keys, selectors, spotlight size and style: ⚙ in the Vault's bar.</div>
+  </div>
+  <div class="section" id="siteCard">
+    <label class="row own" id="siteOffRow"><span id="siteOffLabel">Off on this site</span> <input type="checkbox" id="siteOff"></label>
+    <label class="row own" id="ownRow"><span id="ownLabel">Separate settings for this site</span> <input type="checkbox" id="ownSettings"></label>
+    <div id="siteNote" class="hint" style="margin:0 0 4px"></div>
+  </div>
+  <div class="section" id="webSection">
+    <div class="label" id="webLabel">This website</div>
+    <button id="addWeb" class="wide primary">Blur parts of this website</button>
+    <div id="webEditor">
+      <button id="pickWeb" class="wide primary" style="margin-bottom:8px">🎯 Pick on the page</button>
+      <div id="webRules"></div>
+      <button id="addRule" class="wide web-add">+ New group</button>
+      <label class="row" id="webSpotRow">Spotlight size <input type="range" id="webSpot" min="50" max="260" step="10"></label>
+      <div id="webNote" class="hint" style="margin-top:4px"></div>
+      <details class="help"><summary>How it works</summary>
+        <div class="hint" style="margin-top:4px"><b>Pick</b>: hover the page, click what to blur, <kbd>↑</kbd> <kbd>↓</kbd> to grow or shrink it.
+          Or type a CSS selector: what it matches blurs live. Prefer <code>[aria-label="…"]</code>, <code>[data-testid="…"]</code>,
+          ids and tags over generated class names.<br>Give a group a shortcut to blur / unblur it.
+          <kbd data-shortcut="power"></kbd> switches this website off and on.</div>
+      </details>
+      <div class="row" style="margin-top:4px;border:none"><a href="#" id="manageWeb">All custom websites…</a><a href="#" id="removeWeb">Remove this website</a></div>
+    </div>
+  </div>
+  <div class="section chat-only">
+    <div class="row">
+      <span>Blur</span>
+      <select id="scope">
+        <option value="all">All chats</option>
+        <option value="private">Only private chats</option>
+      </select>
+    </div>
+    <button id="toggleThread" class="wide primary" style="margin-bottom:4px">Blur / unblur open chat <kbd data-shortcut="chat"></kbd></button>
+  </div>
+
+  <div class="section chat-only">
+    <div class="label">Messages</div>
+    <label class="row">Blur messages <input type="checkbox" id="blurMessages"></label>
+    <label class="row">On hover
+      <select id="msgReveal">
+        <option value="message">Reveal that message</option>
+        <option value="spotlight">Spotlight (text under cursor)</option>
+        <option value="off">Don't reveal</option>
+      </select>
+    </label>
+    <label class="row" id="spotRow">Spotlight size <input type="range" id="spotlightSize" min="50" max="260" step="10"></label>
+    <label class="row" id="videoRow" title="Videos and GIFs in posts and chats">Over videos
+      <select id="videoReveal">
+        <option value="follow">Spotlight follows cursor</option>
+        <option value="whole">Reveal whole video</option>
+      </select>
+    </label>
+    <label class="row">Blur what I'm typing <input type="checkbox" id="blurInput"></label>
+  </div>
+
+  <div class="section chat-only">
+    <div class="label">Chat list &amp; chat name</div>
+    <label class="row"><span id="listLabel">Blur chat list</span> <input type="checkbox" id="blurList"></label>
+    <label class="row">Blur open chat's name <input type="checkbox" id="blurHeader"></label>
+    <label class="row" title="Stealth photo modes never reveal the list or the name">Reveal on hover (not in stealth) <input type="checkbox" id="revealOnHover"></label>
+    <label class="row">Photos
+      <select id="avatarMode">
+        <option value="blur">Blurred (shown on hover)</option>
+        <option value="always">Always blurred (stealth)</option>
+        <option value="emoji">Emoji codename (stealth)</option>
+        <option value="number">Number codename (stealth)</option>
+      </select>
+    </label>
+    <label class="row" id="peekRow" title="The photo stays hidden">In stealth, show open chat's name on hover <input type="checkbox" id="namePeek"></label>
+    <div id="codeEditor">
+      <div class="label" style="margin-top:6px">Codename for open chat</div>
+      <div id="codeNoChat" class="hint" style="margin-top:0">Open a chat in WhatsApp to change its codename.</div>
+      <div id="codeForm">
+        <div class="row" style="justify-content:flex-start">
+          <div id="badge"></div>
+          <input type="text" id="codeText" maxlength="8" placeholder="emoji / number" style="width:90px">
+          <input type="color" id="codeColor" title="Badge colour">
+          <button id="codeReset" title="Back to automatic">Reset</button>
+        </div>
+        <div id="emojiGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section chat-only" id="feedSection">
+    <div class="label">Feeds (Facebook, Instagram, Reddit)</div>
+    <label class="row" title="Posts reveal with the same hover mode as messages">Blur posts <input type="checkbox" id="blurFeed"></label>
+  </div>
+
+  <div class="section chat-only" id="tgSection">
+    <div class="label">Side panels</div>
+    <label class="row" title="Telegram, Discord, Slack: profile / member panels. Facebook: contacts sidebar. Gmail: folders &amp; labels"><span id="profileLabel">Blur profile &amp; contacts panels</span> <input type="checkbox" id="blurProfile"></label>
+    <label class="row" id="storiesRow" title="Telegram">Blur stories bar <input type="checkbox" id="blurStories"></label>
+  </div>
+
+  <div class="section detect" id="detectSection">
+    <label class="row detect-head">
+      <span class="detect-title"><img src="icons/icon32.png" alt="" width="18" height="18"><b>Peekless Detect</b></span>
+      <input type="checkbox" id="autoDetect" aria-describedby="detectHint">
+    </label>
+    <div class="hint" id="detectHint" style="margin-top:2px">Finds personal data anywhere on the page and blurs just those words. Hover one to read it.</div>
+    <div class="chips" id="detectChips" role="group" aria-label="What to find"></div>
+    <div class="detect-found" id="detectFound" aria-live="polite"></div>
+  </div>
+
+  <div class="section">
+    <div class="label">Look &amp; privacy</div>
+    <div class="row" title="Frosted: blur + grey film, colours washed out (photos unrecognisable). Redact: covered with the page's own colour; badges and hover reveal still work">Style
+      <select id="blurStyle" hidden>
+        <option value="blur">Blur</option>
+        <option value="frosted">Frosted</option>
+        <option value="redact">Redact</option>
+      </select>
+      <div class="seg" id="styleSeg" role="radiogroup" aria-label="Style">
+        <button data-v="blur">Blur</button><button data-v="frosted">Frosted</button><button data-v="redact">Redact</button>
+      </div>
+    </div>
+    <label class="row">Strength <span style="display:flex;align-items:center;gap:6px"><input type="range" id="blurAmount" min="2" max="40" step="1"><span class="val" id="amountVal"></span></span></label>
+    <label class="row">Blur everything when I switch away <input type="checkbox" id="blurWhenAway"></label>
+    <label class="row" title="Blurs the whole page after this long without mouse or keyboard use; moving the mouse brings it back">Blur everything when I'm idle
+      <select id="idleBlur">
+        <option value="0">Never</option>
+        <option value="30">after 30 s</option>
+        <option value="60">after 1 min</option>
+        <option value="120">after 2 min</option>
+        <option value="300">after 5 min</option>
+      </select>
+    </label>
+    <label class="row" title="Tabs show chat names and mail subjects in the tab strip, screen shares and the window switcher. This shows only the site's name there">Hide names in the tab title <input type="checkbox" id="hideTitle"></label>
+    <label class="row" title="The tab shows &quot;New Tab&quot; and a grey Peekless logo: no site name, no site logo, no unread count. Chrome doesn't let extensions hide the address bar">Disguise the tab (no name, no logo) <input type="checkbox" id="disguiseTab"></label>
+  </div>
+
+  <div class="section chat-only" id="privateSection">
+    <div class="label" id="privateLabel">Private chats</div>
+    <button id="markCurrent" class="wide" style="margin-top:2px">Mark open chat as private</button>
+    <div id="status"></div>
+    <ul id="privateList"></ul>
+    <div class="add">
+      <input type="text" id="newName" placeholder="Add chat name…">
+      <button id="addName">Add</button>
+    </div>
+  </div>
+
+  <details class="section chat-only" id="shortcutSection">
+    <summary class="label">Keyboard shortcuts</summary>
+    <div id="shortcutRows"></div>
+    <div class="hint" style="margin-top:4px">Click a shortcut, then press the new keys (with Ctrl, Alt or ⌘).
+      <kbd>Esc</kbd> cancels, <kbd>Backspace</kbd> removes it. They work while a supported site is focused.</div>
+    <div id="chromeKeys" class="hint"></div>
+    <button id="resetKeys" class="wide" style="margin-bottom:4px">Reset shortcuts</button>
+  </details>
+
+  <div class="footer" id="otherSection">
+    <a href="#" id="customize" title="Blur parts of any website with your own CSS selectors">Custom websites…</a>
+    <span class="hint" id="version" style="margin:0"></span>
+  </div>
+
+  <script src="defaults.js"></script>
+  <script src="detect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
