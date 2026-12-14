@@ -35,7 +35,7 @@ function StoreButton(props) {
         </a>
       }
     >
-      <a class={"btn " + (props.class || "")} href={STORE_URL}>Add to Chrome</a>
+      <a class={"btn " + (props.class || "")} href={STORE_URL}>Add to Chrome now</a>
     </Show>
   );
 }
