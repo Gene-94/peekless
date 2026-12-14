@@ -12,7 +12,7 @@ Everything the Developer Dashboard asks for, in the order it asks. Copy and past
 **Name** (from the manifest): Peekless – Privacy Blur: No More Shoulder Surfing
 
 **Summary** (from the manifest, 132 characters max):
-Blur chats & mail, hover to read: WhatsApp, Telegram, Slack, Teams, Gmail, Outlook & any site. Free, offline, collects nothing.
+Blur your chats, mail and any website so people nearby can't read them. Hover to read. Free, offline, collects nothing.
 
 **Category:** Privacy & Security if offered, otherwise Productivity › Tools.
 
@@ -32,7 +32,7 @@ Open any site inside the Peekless Vault. The tab and the address bar show only P
 • Favourites behind a short passkey, encrypted on your computer, with each site's settings
 
 BUILT IN FOR CHATS, MAIL AND FEEDS
-Works with WhatsApp Web, Telegram Web, Messenger and Facebook, Instagram, Discord, Google Messages, Slack, Microsoft Teams, Gmail, Outlook, Reddit and LinkedIn.
+Ready the moment you install on the most popular web chat, mail and social sites, such as WhatsApp Web and Gmail.
 • Blur messages, the chat list, names and photos; hover to read one message at a time, or use a spotlight
 • Mark only some chats as private, give them codenames, or hide names entirely (stealth)
 • Blur what you're typing, story bars and feeds
@@ -55,7 +55,7 @@ Peekless is built so that nothing about you can leave your computer.
 • Works offline. Your settings stay in your browser on this computer, never synced.
 • Open about what it needs: access only to the supported sites, and to other sites only when you add them.
 
-Peekless is not affiliated with, endorsed by or sponsored by any of the services named above. All trademarks belong to their owners.
+Peekless is not affiliated with, endorsed by or sponsored by WhatsApp, Google or any other service. All trademarks belong to their owners.
 ```
 
 **Images** (`store/images/`):

@@ -1,7 +1,7 @@
 import { createSignal, For, Show, onCleanup, onMount } from "solid-js";
 
 // Set LIVE to true once the Chrome Web Store approves the listing.
-const LIVE = false;
+const LIVE = true;
 const STORE_URL = "https://chromewebstore.google.com/detail/hlfklhpmemnnlmpfffiildcfgpcegjoj";
 const REPO = "https://github.com/Gene-94/peekless";
 const BASE = import.meta.env.BASE_URL;
@@ -211,7 +211,7 @@ function Gallery() {
 
 const FEATURES = [
   ["👁", "Hover to read", "Everything private is blurred; point at it and it's clear. Move away and it's gone again."],
-  ["🎯", "Any website", "Point and click the parts of any site you want hidden. No code, no selectors to type."],
+  ["🎯", "Any website", "Right-click any page, choose Blur part of this page…, and point at what to hide. No code, no selectors to type."],
   ["🔎", "Peekless Detect", "Emails, phone numbers, card numbers, IBANs and API keys are found and blurred on their own."],
   ["🪟", "Switch away, stay covered", "Change window or take a call, and the page covers itself until you're back."],
   ["🔐", "The Vault", "Open a site inside Peekless: the tab title, icon and address bar show only Peekless."],

@@ -10,6 +10,9 @@ walking past (or watching your screen share) can't read them. You still can: hov
 **No data collection.** The extension has no servers, no analytics and no tracking. It never sends
 anything anywhere: everything happens inside your browser. See [Privacy](#privacy).
 
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/hlfklhpmemnnlmpfffiildcfgpcegjoj) ·
+**Website:** https://gene-94.github.io/peekless/
+
 | Site | What's blurred | Checked against |
 |---|---|---|
 | WhatsApp Web | chats | test pages |
@@ -392,8 +395,8 @@ as a promise added afterwards.
 ## Website
 The homepage, https://gene-94.github.io/peekless/, is a small SolidJS + Vite app in `site/`.
 `cd site && npm install && npm run build` writes the finished page into `docs/`, which GitHub Pages
-serves (commit `docs/` after building). `npm run dev` previews it locally. When the store listing is
-approved, set `LIVE = true` in `site/src/App.jsx` so the buttons link to the store.
+serves (commit `docs/` after building). `npm run dev` previews it locally. `LIVE` in
+`site/src/App.jsx` is `true` now that the store has approved Peekless, so the buttons link to the store.
 
 ## Code layout
 - `sites.js`: everything that depends on a site's page structure (one adapter per site). **If something stops blurring after a site
